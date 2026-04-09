@@ -1,114 +1,42 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Figma Rapid Prototype</title>
-    <style>
-      :root {
-        --w: min(529px, 92vw);
-        --h: min(782px, 92vh);
-        --r: 22px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        background: #000;
-        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      }
-
-      .scene {
-        position: relative;
-        width: var(--w);
-        height: var(--h);
-      }
-
-      .card {
-        position: absolute;
-        inset: 0;
-        border-radius: var(--r);
-        transform-origin: center;
-        --x: 0px;
-        --y: 0px;
-        --rot: 0deg;
-        --dur: 3.2s;
-        --delay: 0s;
-        --dir: normal;
-        transform: translate(var(--x), var(--y)) rotate(var(--rot));
-        transition: transform 220ms ease-out;
-        will-change: transform;
-      }
-
-      .scene:hover .card {
-        animation: card-spin var(--dur) linear infinite;
-        animation-delay: var(--delay);
-        animation-direction: var(--dir);
-      }
-
-      .bg1 { background: #1e1e1e; --x: 6px; --y: -20px; --rot: 6deg; --dur: 3.8s; }
-      .bg2 { background: #f0f0f0; --x: -10px; --y: -12px; --rot: -5deg; --dur: 3.2s; --dir: reverse; }
-      .bg3 { background: #5a5a5a; --x: 12px; --y: -2px; --rot: 8deg; --dur: 4.4s; }
-      .bg4 { background: #dadada; --x: -4px; --y: 10px; --rot: -2deg; --dur: 3.4s; --dir: reverse; }
-      .bg5 { background: #fafafa; --x: 6px; --y: 18px; --rot: 4deg; --dur: 4.1s; }
-      .bg6 { background: #2e2e2e; --x: -8px; --y: 26px; --rot: -9deg; --dur: 3.6s; --dir: reverse; }
-      .bg7 { background: #ededed; --x: 0px; --y: 34px; --rot: 12deg; --dur: 4.8s; }
-
-      .hero {
-        overflow: hidden;
-        --x: 0px;
-        --y: 12px;
-        --rot: -5deg;
-        --dur: 5.2s;
-        --dir: reverse;
-        background:
-          linear-gradient(to bottom, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35)),
-          url("https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=1200&q=80");
-        background-size: cover;
-        background-position: center 28%;
-        filter: grayscale(100%);
-      }
-
-      .label {
-        position: absolute;
-        left: 50%;
-        top: 54%;
-        transform: translateX(-50%);
-        display: flex;
-        align-items: center;
-        gap: 180px;
-        color: rgba(255, 255, 255, 0.75);
-        font-size: clamp(16px, 2.1vw, 28px);
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        white-space: nowrap;
-        pointer-events: none;
-      }
-
-      @keyframes card-spin {
-        from { transform: translate(var(--x), var(--y)) rotate(var(--rot)); }
-        to { transform: translate(var(--x), var(--y)) rotate(calc(var(--rot) + 360deg)); }
-      }
-    </style>
-  </head>
-  <body>
-    <main class="scene" aria-label="Rapid Figma-style portrait card stack">
-      <div class="card bg1"></div>
-      <div class="card bg2"></div>
-      <div class="card bg3"></div>
-      <div class="card bg4"></div>
-      <div class="card bg5"></div>
-      <div class="card bg6"></div>
-      <div class="card bg7"></div>
-      <div class="card hero" role="img" aria-label="Black and white portrait"></div>
-      <div class="label"><span>STUDIO</span><span>15</span></div>
-    </main>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factory Lab</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0a0a0a; color: #e0e0e0;
+      min-height: 100vh; padding: 3rem 1.5rem;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    p.sub { color: #888; margin-bottom: 2rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem; max-width: 900px;
+    }
+    a.card {
+      display: block; padding: 1.25rem;
+      background: #161616; border: 1px solid #2a2a2a;
+      border-radius: 10px; text-decoration: none; color: #e0e0e0;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    a.card:hover { border-color: #555; background: #1c1c1c; }
+    a.card .name { font-weight: 600; margin-bottom: 0.3rem; }
+    a.card .desc { font-size: 0.85rem; color: #888; }
+  </style>
+</head>
+<body>
+  <h1>Factory Lab</h1>
+  <p class="sub">Experiments and prototypes</p>
+  <div class="grid">
+    <a class="card" href="figma-prototype/">
+      <div class="name">Figma Prototype</div>
+      <div class="desc">Rapid Figma-style portrait card stack</div>
+    </a>
+  </div>
+</body>
 </html>
